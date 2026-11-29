@@ -802,8 +802,9 @@ function reagendarHtml(c) {
    (carga_admin.custos), que é o que o Financeiro usa pra saber quanto deve e pra quem. */
 const custosPara = (c, fid) => c.entregas.map(e => { const k = custoAtual(fid, e.medida); return k ? k.v : 0; });
 function trocarCerHtml(c) {
-  /* só o administrador troca a cerâmica (é ele quem acerta o pagamento com a fábrica) */
-  if (!ADM() || c.status === "Entregue" || CAD().fornecedores.length < 2) return "";
+  /* só o administrador troca a cerâmica (é ele quem acerta o pagamento com a fábrica).
+     Vale também pra carga já entregue, pra corrigir onde de fato carregou. */
+  if (!ADM() || CAD().fornecedores.length < 2) return "";
   const T = trocandoCer && trocandoCer.id === c.id ? trocandoCer : null;
   if (!T) return '<button class="btn full" data-act="tc-abrir" data-id="' + esc(c.id) + '">Trocar cerâmica</button>';
   const novo = T.f && T.f !== c.ceramica ? T.f : null;
